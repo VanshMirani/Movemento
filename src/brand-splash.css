@@ -1,0 +1,88 @@
+.brand-splash {
+  position: fixed;
+  z-index: 30;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 8px;
+  overflow: clip;
+  pointer-events: none;
+  color: #f4f4e7;
+  background: radial-gradient(ellipse at 50% 45%, #284238, #10231f 48%, #101c18 82%);
+  animation: brand-splash-fade .28s ease-in .72s both;
+}
+
+.brand-splash-stage {
+  position: relative;
+  display: grid;
+  width: 210px;
+  height: 150px;
+  place-items: center;
+  perspective: 490px;
+}
+
+.brand-splash-rings {
+  position: absolute;
+  width: 184px;
+  aspect-ratio: 1;
+  border: 1px solid #a8d3b94a;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 22px #a8d3b90d, 0 0 0 16px #a8d3b90f;
+  transform: translateY(37px) rotateX(65deg);
+}
+
+.brand-splash-block {
+  position: relative;
+  z-index: 1;
+  width: 76px;
+  aspect-ratio: 1;
+  transform-style: preserve-3d;
+  transform: translateY(-4px) rotateX(-24deg) rotateY(-26deg);
+  animation: brand-splash-reveal .72s cubic-bezier(.2, .65, .2, 1) both;
+}
+
+.brand-splash-face {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid #e3f5a0a8;
+  border-radius: 7px;
+  backface-visibility: hidden;
+}
+
+.brand-splash-front {
+  transform: translateZ(38px);
+  color: #25362a;
+  background: #d9f17c;
+  box-shadow: inset 0 0 18px #faf3bb88;
+}
+
+.brand-splash-front span {
+  width: 39px;
+  height: 26px;
+  border: 2px solid currentColor;
+  border-radius: 8px;
+  background: radial-gradient(circle at center, currentColor 0 4px, transparent 4.5px);
+}
+
+.brand-splash-side { transform: rotateY(90deg) translateZ(38px); background: #779148; }
+.brand-splash-top { transform: rotateX(90deg) translateZ(38px); background: #eff7bc; }
+
+.brand-splash-name {
+  font-weight: 760;
+  font-size: clamp(1.6rem, 5vw, 3rem);
+  letter-spacing: -.065em;
+}
+
+@keyframes brand-splash-reveal {
+  from { opacity: 0; transform: translateY(18px) rotateX(-35deg) rotateY(-64deg) scale(.85); }
+  to { opacity: 1; transform: translateY(-4px) rotateX(-24deg) rotateY(-26deg) scale(1); }
+}
+
+@keyframes brand-splash-fade { to { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-splash { display: none; }
+}

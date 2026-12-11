@@ -1,0 +1,262 @@
+.motion-showcase {
+  padding-bottom: clamp(48px, 7vw, 92px);
+}
+
+.motion-showcase-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.85rem 2rem;
+  margin-block-end: clamp(16px, 2.5vw, 26px);
+}
+
+.motion-showcase-header h2 {
+  color: var(--landing-ink, var(--ink));
+  font-size: clamp(1.75rem, 4vw, 2.65rem);
+  font-weight: 720;
+  letter-spacing: -0.045em;
+  line-height: 1.05;
+}
+
+.motion-showcase-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(12px, 2.2vw, 23px);
+}
+
+.motion-showcase-card {
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  border-radius: 16px;
+  background: var(--surface);
+}
+
+.motion-card-copy {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  padding: clamp(15px, 3vw, 23px);
+}
+
+.motion-card-copy h3 {
+  margin: 0;
+  font-size: clamp(1.08rem, 2.2vw, 1.3rem);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+
+.motion-card-copy p {
+  color: var(--soft-ink);
+  font-size: .91rem;
+}
+
+.motion-card-copy a {
+  justify-self: start;
+  margin-top: 9px;
+  color: var(--teal);
+  font-size: .9rem;
+  font-weight: 680;
+  text-underline-offset: 0.2em;
+}
+
+.motion-scene {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  height: clamp(190px, 27vw, 255px);
+  perspective: 600px;
+  background: radial-gradient(ellipse at 56% 41%, #276359 0%, #153f39 38%, #0f2b27 77%);
+}
+
+.motion-scene::after {
+  content: '';
+  pointer-events: none;
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(90deg, #fff0 49.8%, #c2ecd316 50%, #fff0 50.2%),
+    linear-gradient(0deg, #fff0 49.8%, #c2ecd316 50%, #fff0 50.2%);
+}
+
+.motion-plane {
+  position: absolute;
+  top: 60%;
+  left: 50%;
+  width: 155%;
+  height: 190%;
+  transform: translate(-50%, -27%) rotateX(64deg);
+  background-image:
+    linear-gradient(#a5d5be3f 1px, transparent 1px),
+    linear-gradient(90deg, #a5d5be3f 1px, transparent 1px);
+  background-size: 39px 39px;
+  -webkit-mask-image: radial-gradient(ellipse at 50% 38%, #000, transparent 71%);
+  mask-image: radial-gradient(ellipse at 50% 38%, #000, transparent 71%);
+}
+
+.motion-hand {
+  --unit: clamp(.95px, .13vw, 1.22px);
+  position: absolute;
+  top: 51%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+  transform: rotateY(-24deg) rotateZ(-22deg);
+  animation: movemento-hand-orbit 7s ease-in-out infinite;
+}
+
+.motion-joint,
+.motion-bone {
+  position: absolute;
+  top: 0;
+  left: 0;
+  --joint-position: translate3d(calc(var(--x) * var(--unit)), calc(var(--y) * var(--unit)), calc(var(--z) * var(--unit)));
+}
+
+.motion-bone {
+  width: calc(var(--length) * var(--unit));
+  height: 3px;
+  transform-origin: left center;
+  transform: var(--joint-position) rotateZ(var(--bearing)) rotateY(var(--pitch)) translateY(-50%);
+  border-radius: 2px;
+  background: #93dfc0;
+  box-shadow: 0 0 4px #92fdb97f;
+}
+
+.motion-joint {
+  width: 9px;
+  height: 9px;
+  transform: var(--joint-position) translate(-50%, -50%) translateZ(1px);
+  border: 1px solid #f0fdd5;
+  border-radius: 50%;
+  background: #d9f17c;
+  box-shadow: 0 0 8px #bfea8aa8;
+}
+
+.motion-beam {
+  position: absolute;
+  left: -114px;
+  top: -83px;
+  width: 218px;
+  height: 1px;
+  transform: translate3d(0, 107px, -15px);
+  background: linear-gradient(90deg, #d3fa9700, #d3fa97b7, #d3fa9700);
+  box-shadow: 0 0 18px 1px #b0f5a948;
+  animation: movemento-hand-scan 5s ease-in-out infinite;
+}
+
+.motion-audio {
+  background: radial-gradient(ellipse at 49% 47%, #4e6946 0%, #324b34 42%, #233529 81%);
+}
+
+.motion-audio .motion-plane {
+  opacity: 0.75;
+  transform: translate(-50%, -27%) rotateX(66deg) rotateZ(-13deg);
+}
+
+.motion-stack {
+  position: absolute;
+  left: 50%;
+  top: 57%;
+  width: 200px;
+  height: 104px;
+  transform-style: preserve-3d;
+  transform: translate(-48%, -50%) rotateX(46deg) rotateY(12deg) rotateZ(-23deg);
+  animation: movemento-audio-float 8s ease-in-out infinite;
+}
+
+.motion-audio-sheet {
+  position: absolute;
+  inset: 0;
+  border: 1px solid #d6f4bc90;
+  border-radius: 10px;
+}
+
+.motion-audio-sheet-bottom {
+  transform: translate3d(-24px, 19px, -27px);
+  background: #647b55dc;
+  box-shadow: 0 9px 13px #1b2d1f7f;
+}
+
+.motion-audio-sheet-middle {
+  transform: translate3d(-12px, 10px, -10px);
+  background: #95ab67ed;
+}
+
+.motion-audio-sheet-front {
+  display: grid;
+  align-content: center;
+  gap: 4px;
+  padding-inline: 15px;
+  transform-style: preserve-3d;
+  transform: translateZ(14px);
+  border-color: #f3ffca;
+  background: linear-gradient(134deg, #e7f7a6, #c9dc72);
+  color: #243322;
+  box-shadow: 0 3px 0 #849950, 0 14px 17px #172f2680;
+}
+
+.motion-audio-sheet-front > span {
+  font: 700 .67rem/1.1 ui-monospace, monospace;
+}
+
+.motion-audio-sheet-front strong {
+  font-size: .77rem;
+  letter-spacing: -0.013em;
+}
+
+.motion-wave {
+  min-height: 33px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.motion-wave i {
+  width: 4px;
+  height: var(--level);
+  border-radius: 3px;
+  background: #355b43;
+  transform: translateZ(3px);
+  box-shadow: 1px 1px #29443166;
+  animation: movemento-audio-meter 1.9s var(--delay) ease-in-out infinite alternate;
+}
+
+.motion-scene :is(.motion-hand, .motion-beam, .motion-stack, .motion-wave i) {
+  animation-play-state: paused;
+}
+
+.motion-showcase[data-paused="false"][data-document-hidden="false"] .motion-scene[data-visible="true"]
+:is(.motion-hand, .motion-beam, .motion-stack, .motion-wave i) {
+  animation-play-state: running;
+}
+
+@keyframes movemento-hand-orbit {
+  0%, 100% { transform: rotateY(-24deg) rotateZ(-22deg); }
+  50% { transform: rotateY(21deg) rotateX(9deg) rotateZ(-12deg); }
+}
+
+@keyframes movemento-hand-scan {
+  0%, 100% { transform: translate3d(0, 52px, -15px); opacity: 0.35; }
+  55% { transform: translate3d(0, 138px, -15px); opacity: 0.89; }
+}
+
+@keyframes movemento-audio-float {
+  0%, 100% { transform: translate(-48%, -50%) rotateX(46deg) rotateY(12deg) rotateZ(-23deg); }
+  50% { transform: translate(-51%, -57%) rotateX(38deg) rotateY(-5deg) rotateZ(-16deg); }
+}
+
+@keyframes movemento-audio-meter {
+  from { transform: translateZ(3px) scaleY(0.62); }
+  to { transform: translateZ(4px) scaleY(1); }
+}
+
+@media (max-width: 650px) {
+  .motion-showcase-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-pause { display: none; }
+  .motion-scene :is(.motion-hand, .motion-beam, .motion-stack, .motion-wave i) { animation: none; }
+}
